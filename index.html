@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="SafeRoute - Smart Disaster Response Decision Support Platform"
+    >
+
+    <title>SafeRoute | Disaster Response</title>
+
+    <!-- Leaflet -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     LOADING SCREEN
+========================================= -->
+
+<div id="loader">
+
+    <div class="loader-content">
+
+        <div class="loader-icon">
+            🌊
+        </div>
+
+        <h2>SafeRoute</h2>
+
+        <p>
+            Preparing disaster response dashboard...
+        </p>
+
+        <div class="loader-bar">
+            <span></span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     EMERGENCY ALERT
+========================================= -->
+
+<div class="emergency-bar">
+
+    <div class="emergency-content">
+
+        <span class="pulse-dot"></span>
+
+        <strong>
+            SIMULATION ALERT
+        </strong>
+
+        <span>
+            Urban flood scenario is currently active
+        </span>
+
+        <span class="simulation-tag">
+            DEMO DATA
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+
+<header class="header">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            🌊
+        </div>
+
+        <div>
+
+            <span class="logo-name">
+                SafeRoute
+            </span>
+
+            <small>
+                Disaster Response
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <button
+        class="mobile-menu"
+        onclick="toggleMenu()"
+        aria-label="Open menu"
+    >
+        ☰
+    </button>
+
+
+    <nav id="navigation">
+
+        <a
+            href="#dashboard"
+            onclick="closeMenu()"
+        >
+            Dashboard
+        </a>
+
+        <a
+            href="#map-section"
+            onclick="closeMenu()"
+        >
+            Risk Map
+        </a>
+
+        <a
+            href="#evacuation"
+            onclick="closeMenu()"
+        >
+            Evacuation
+        </a>
+
+        <a
+            href="#resources"
+            onclick="closeMenu()"
+        >
+            Resources
+        </a>
+
+        <a
+            href="#about"
+            onclick="closeMenu()"
+        >
+            About
+        </a>
+
+    </nav>
+
+
+    <button
+        class="emergency-button"
+        onclick="showEmergencyMessage()"
+    >
+        🚨 Emergency
+    </button>
+
+</header>
+
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="floating-shape shape-one"></div>
+    <div class="floating-shape shape-two"></div>
+    <div class="floating-shape shape-three"></div>
+
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+
+            <span class="live-dot"></span>
+
+            SMART DISASTER RESPONSE PLATFORM
+
+        </div>
+
+
+        <h1>
+
+            Safer Routes.
+            <span>Smarter Response.</span>
+
+        </h1>
+
+
+        <p>
+
+            SafeRoute combines flood-risk mapping,
+            safer evacuation routes, shelter selection,
+            and emergency-resource prioritization
+            into one easy-to-use platform.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <button
+                class="primary-btn"
+                onclick="scrollToSection('evacuation')"
+            >
+
+                🛣️ Find Safe Route
+
+                <span>→</span>
+
+            </button>
+
+
+            <button
+                class="outline-btn"
+                onclick="scrollToSection('resources')"
+            >
+
+                🚑 View Priorities
+
+            </button>
+
+        </div>
+
+
+        <div class="hero-trust">
+
+            <span>✓</span>
+            Simulated Urban Flood Scenario
+
+            <span>✓</span>
+            Explainable Decision Support
+
+            <span>✓</span>
+            Interactive GIS Map
+
+        </div>
+
+    </div>
+
+
+    <div class="scroll-indicator">
+
+        <span>
+            Scroll to explore
+        </span>
+
+        <div>
+            ↓
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     DASHBOARD
+========================================= -->
+
+<section
+    id="dashboard"
+    class="section dashboard-section"
+>
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                LIVE SIMULATION
+            </span>
+
+            <h2>
+                Disaster Dashboard
+            </h2>
+
+            <p>
+                Monitor the current simulated flood scenario.
+            </p>
+
+        </div>
+
+
+        <div class="system-status">
+
+            <span class="status-dot"></span>
+
+            System Operational
+
+        </div>
+
+    </div>
+
+
+    <div class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon blue">
+                    🌊
+                </div>
+
+                <span class="trend">
+                    +12%
+                </span>
+
+            </div>
+
+            <h3
+                id="affectedCount"
+                data-target="6"
+            >
+                0
+            </h3>
+
+            <p>
+                Affected Zones
+            </p>
+
+            <div class="stat-line">
+                <span style="width: 72%"></span>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon green">
+                    🏠
+                </div>
+
+                <span class="trend positive">
+                    87%
+                </span>
+
+            </div>
+
+            <h3
+                id="shelterCount"
+                data-target="4"
+            >
+                0
+            </h3>
+
+            <p>
+                Available Shelters
+            </p>
+
+            <div class="stat-line green-line">
+                <span style="width: 87%"></span>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon red">
+                    🚨
+                </div>
+
+                <span class="trend danger-text">
+                    Urgent
+                </span>
+
+            </div>
+
+            <h3
+                id="highRiskCount"
+                data-target="3"
+            >
+                0
+            </h3>
+
+            <p>
+                High Risk Zones
+            </p>
+
+            <div class="stat-line red-line">
+                <span style="width: 50%"></span>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon orange">
+                    🚑
+                </div>
+
+                <span class="trend">
+                    Active
+                </span>
+
+            </div>
+
+            <h3
+                id="resourceCount"
+                data-target="5"
+            >
+                0
+            </h3>
+
+            <p>
+                Emergency Resources
+            </p>
+
+            <div class="stat-line orange-line">
+                <span style="width: 68%"></span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Quick actions -->
+
+    <div class="quick-actions">
+
+        <div class="quick-title">
+
+            <h3>
+                Quick Actions
+            </h3>
+
+            <span>
+                Choose an action
+            </span>
+
+        </div>
+
+
+        <button
+            onclick="scrollToSection('evacuation')"
+        >
+            🛣️
+            <span>
+                Find Route
+            </span>
+        </button>
+
+
+        <button
+            onclick="scrollToSection('map-section')"
+        >
+            🗺️
+            <span>
+                View Map
+            </span>
+        </button>
+
+
+        <button
+            onclick="scrollToSection('resources')"
+        >
+            🚑
+            <span>
+                Prioritize Resources
+            </span>
+        </button>
+
+
+        <button
+            onclick="showShelterInfo()"
+        >
+            🏠
+            <span>
+                Shelter Status
+            </span>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     MAP
+========================================= -->
+
+<section
+    id="map-section"
+    class="map-section"
+>
+
+    <div class="map-header">
+
+        <div>
+
+            <span class="section-label">
+                GEOSPATIAL INTELLIGENCE
+            </span>
+
+            <h2>
+                Flood Risk Map
+            </h2>
+
+            <p>
+                Explore affected zones, shelters,
+                resources and recommended routes.
+            </p>
+
+        </div>
+
+
+        <div class="map-controls">
+
+            <button
+                class="map-control active"
+                onclick="showAllLayers(this)"
+            >
+                All
+            </button>
+
+            <button
+                class="map-control"
+                onclick="showZonesOnly(this)"
+            >
+                Risk Zones
+            </button>
+
+            <button
+                class="map-control"
+                onclick="showSheltersOnly(this)"
+            >
+                Shelters
+            </button>
+
+            <button
+                class="map-control"
+                onclick="showResourcesOnly(this)"
+            >
+                Resources
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="map-wrapper">
+
+        <div id="map"></div>
+
+
+        <div class="map-overlay-card">
+
+            <div class="map-card-title">
+
+                <span class="live-dot"></span>
+
+                Scenario Status
+
+            </div>
+
+            <strong>
+                Urban Flood
+            </strong>
+
+            <small>
+                Simulated • Updated just now
+            </small>
+
+        </div>
+
+
+        <div class="map-legend">
+
+            <h4>
+                Risk Level
+            </h4>
+
+            <div>
+                <i class="legend-safe"></i>
+                Safe
+            </div>
+
+            <div>
+                <i class="legend-caution"></i>
+                Caution
+            </div>
+
+            <div>
+                <i class="legend-danger"></i>
+                High Risk
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     EVACUATION
+========================================= -->
+
+<section
+    id="evacuation"
+    class="section evacuation-section"
+>
+
+    <div class="section-heading centered">
+
+        <span class="section-label">
+            EVACUATION MODULE
+        </span>
+
+        <h2>
+            Find a Safer Route
+        </h2>
+
+        <p>
+            Select your current location and destination
+            to receive a route recommendation.
+        </p>
+
+    </div>
+
+
+    <div class="route-layout">
+
+
+        <!-- FORM -->
+
+        <div class="route-card">
+
+            <div class="card-header">
+
+                <div class="card-header-icon">
+                    🛣️
+                </div>
+
+                <div>
+
+                    <h3>
+                        Route Planner
+                    </h3>
+
+                    <p>
+                        Plan your evacuation
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>
+                    📍 Your Current Location
+                </label>
+
+                <select id="origin">
+
+                    <option value="origin1">
+                        Gandhi Nagar
+                    </option>
+
+                    <option value="origin2">
+                        Railway Colony
+                    </option>
+
+                    <option value="origin3">
+                        Bus Stand Area
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="location-button">
+
+                <button
+                    onclick="useMyLocation()"
+                >
+                    📍 Use My Location
+                </button>
+
+            </div>
+
+
+            <div class="route-arrow">
+                ↓
+            </div>
+
+
+            <div class="input-group">
+
+                <label>
+                    🏠 Select Destination Shelter
+                </label>
+
+                <select id="shelter">
+
+                    <option value="shelter1">
+                        Government Higher Secondary School
+                    </option>
+
+                    <option value="shelter2">
+                        Community Hall
+                    </option>
+
+                    <option value="shelter3">
+                        Municipal School
+                    </option>
+
+                    <option value="shelter4">
+                        Relief Center
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                class="route-button"
+                onclick="findRoute()"
+            >
+
+                <span>
+                    🛣️
+                </span>
+
+                Find Safer Route
+
+                <span>
+                    →
+                </span>
+
+            </button>
+
+
+            <div class="route-note">
+
+                <span>ℹ️</span>
+
+                Routes consider simulated flood-risk
+                conditions for this demonstration.
+
+            </div>
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div
+            id="routeResult"
+            class="route-result"
+        >
+
+            <div class="empty-route">
+
+                <div class="empty-route-icon">
+                    🗺️
+                </div>
+
+                <h3>
+                    Your Route Will Appear Here
+                </h3>
+
+                <p>
+                    Select your location and destination
+                    shelter to generate a safer-route
+                    recommendation.
+                </p>
+
+                <div class="mini-steps">
+
+                    <span>
+                        1. Select location
+                    </span>
+
+                    <span>
+                        2. Select shelter
+                    </span>
+
+                    <span>
+                        3. Find route
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     RESOURCE PRIORITY
+========================================= -->
+
+<section
+    id="resources"
+    class="dark-section"
+>
+
+    <div class="section-heading centered light">
+
+        <span class="section-label">
+            EMERGENCY RESOURCE MODULE
+        </span>
+
+        <h2>
+            Priority Areas
+        </h2>
+
+        <p>
+            Identify areas that require urgent assistance
+            using an explainable priority score.
+        </p>
+
+    </div>
+
+
+    <div class="priority-control-card">
+
+        <div>
+
+            <h3>
+                🎚️ Scenario Severity
+            </h3>
+
+            <p>
+                Adjust the simulated flood severity
+                to see how priorities change.
+            </p>
+
+        </div>
+
+
+        <div class="slider-area">
+
+            <div class="slider-values">
+
+                <span>
+                    Low
+                </span>
+
+                <strong id="severityValue">
+                    7
+                </strong>
+
+                <span>
+                    Extreme
+                </span>
+
+            </div>
+
+
+            <input
+                type="range"
+                id="severityRange"
+                min="1"
+                max="10"
+                value="7"
+                oninput="updateScenario()"
+            >
+
+        </div>
+
+
+        <button
+            class="recalculate-btn"
+            onclick="calculatePriority()"
+        >
+            🔄 Recalculate
+        </button>
+
+    </div>
+
+
+    <!-- Formula -->
+
+    <div class="formula-card">
+
+        <div class="formula-icon">
+            🧮
+        </div>
+
+        <div>
+
+            <h3>
+                Explainable Priority Score
+            </h3>
+
+            <p>
+                Severity <b>35%</b>
+                +
+                Population Impact <b>25%</b>
+                +
+                Accessibility Risk <b>20%</b>
+                +
+                Critical Need <b>20%</b>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Priority cards -->
+
+    <div
+        id="priorityCards"
+        class="priority-cards"
+    >
+    </div>
+
+
+    <!-- Table -->
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <div>
+
+                <h3>
+                    📊 Detailed Priority Ranking
+                </h3>
+
+                <p>
+                    Areas are ranked from highest
+                    to lowest urgency.
+                </p>
+
+            </div>
+
+            <span class="data-badge">
+                SIMULATED DATA
+            </span>
+
+        </div>
+
+
+        <div class="table-scroll">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Rank
+                        </th>
+
+                        <th>
+                            Affected Zone
+                        </th>
+
+                        <th>
+                            Severity
+                        </th>
+
+                        <th>
+                            Population
+                        </th>
+
+                        <th>
+                            Accessibility
+                        </th>
+
+                        <th>
+                            Critical Need
+                        </th>
+
+                        <th>
+                            Score
+                        </th>
+
+                        <th>
+                            Priority
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="priorityTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     RESOURCE CARDS
+========================================= -->
+
+<section class="section resource-section">
+
+    <div class="section-heading centered">
+
+        <span class="section-label">
+            AVAILABLE SUPPORT
+        </span>
+
+        <h2>
+            Emergency Resources
+        </h2>
+
+        <p>
+            Current prototype resource availability.
+        </p>
+
+    </div>
+
+
+    <div
+        id="resourceCards"
+        class="resource-grid"
+    >
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     ABOUT
+========================================= -->
+
+<section
+    id="about"
+    class="section about-section"
+>
+
+    <div class="section-heading centered">
+
+        <span class="section-label">
+            ABOUT SAFEROUTE
+        </span>
+
+        <h2>
+            From Warning to Action
+        </h2>
+
+        <p>
+            SafeRoute provides a decision-support layer
+            between disaster information and operational action.
+        </p>
+
+    </div>
+
+
+    <div class="features-grid">
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🗺️
+            </div>
+
+            <h3>
+                Risk Mapping
+            </h3>
+
+            <p>
+                Visualize flood-affected areas and
+                identify high-risk locations.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🛣️
+            </div>
+
+            <h3>
+                Safe Routing
+            </h3>
+
+            <p>
+                Evaluate route risk instead of relying
+                only on shortest-distance navigation.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🏠
+            </div>
+
+            <h3>
+                Shelter Selection
+            </h3>
+
+            <p>
+                Compare shelters based on availability,
+                accessibility and route safety.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🚑
+            </div>
+
+            <h3>
+                Resource Priority
+            </h3>
+
+            <p>
+                Rank affected zones using transparent
+                emergency-priority scoring.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Workflow -->
+
+    <div class="workflow">
+
+        <div class="workflow-title">
+
+            <span class="section-label">
+                HOW IT WORKS
+            </span>
+
+            <h3>
+                SafeRoute Response Workflow
+            </h3>
+
+        </div>
+
+
+        <div class="workflow-steps">
+
+            <div class="workflow-step">
+
+                <span>
+                    01
+                </span>
+
+                <strong>
+                    Data
+                </strong>
+
+                <small>
+                    Hazard & location data
+                </small>
+
+            </div>
+
+
+            <div class="workflow-line"></div>
+
+
+            <div class="workflow-step">
+
+                <span>
+                    02
+                </span>
+
+                <strong>
+                    Risk
+                </strong>
+
+                <small>
+                    Identify affected zones
+                </small>
+
+            </div>
+
+
+            <div class="workflow-line"></div>
+
+
+            <div class="workflow-step">
+
+                <span>
+                    03
+                </span>
+
+                <strong>
+                    Route
+                </strong>
+
+                <small>
+                    Evaluate safer routes
+                </small>
+
+            </div>
+
+
+            <div class="workflow-line"></div>
+
+
+            <div class="workflow-step">
+
+                <span>
+                    04
+                </span>
+
+                <strong>
+                    Priority
+                </strong>
+
+                <small>
+                    Rank emergency needs
+                </small>
+
+            </div>
+
+
+            <div class="workflow-line"></div>
+
+
+            <div class="workflow-step">
+
+                <span>
+                    05
+                </span>
+
+                <strong>
+                    Action
+                </strong>
+
+                <small>
+                    Support human decisions
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    🌊
+                </div>
+
+                <div>
+
+                    <span class="logo-name">
+                        SafeRoute
+                    </span>
+
+                    <small>
+                        Disaster Response
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <p>
+                Smart disaster-response decision support
+                for safer evacuation and emergency prioritization.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>
+                Platform
+            </h4>
+
+            <a href="#dashboard">
+                Dashboard
+            </a>
+
+            <a href="#map-section">
+                Risk Map
+            </a>
+
+            <a href="#evacuation">
+                Evacuation
+            </a>
+
+            <a href="#resources">
+                Resources
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>
+                Project
+            </h4>
+
+            <a href="#about">
+                About
+            </a>
+
+            <a href="#">
+                Documentation
+            </a>
+
+            <a href="#">
+                GitHub
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 SafeRoute. Academic Hackathon Prototype.
+        </p>
+
+        <span>
+            Simulated data • Not official emergency guidance
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- Toast -->
+
+<div
+    id="toast"
+    class="toast"
+>
+
+    <span id="toastIcon">
+        ✓
+    </span>
+
+    <div>
+
+        <strong id="toastTitle">
+            Success
+        </strong>
+
+        <p id="toastMessage">
+            Action completed.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- Scripts -->
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+></script>
+
+<script src="data.js"></script>
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
